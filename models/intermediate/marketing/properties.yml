@@ -1,0 +1,35 @@
+models:
+  - name: int_marketing__customer_order_stats
+    description: This model aggregates customer order statistics.  It is useful for analyzing customer purchasing behavior and trends.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+      - name: orders_ordered
+        description: orders marked ordered
+        data_tests:
+          - not_null
+      - name: orders_pending
+        description: orders marked pending
+        data_tests:
+          - not_null
+      - name: orders_cancelled
+        description: orders marked cancelled
+        data_tests:
+          - not_null
+      - name: orders_delivered
+        description: orders marked delivered
+        data_tests:
+          - not_null
+      - name: orders_total
+        description: total number of orders
+        data_tests:
+          - not_null
+      - name: avg_order_amount
+        description: average amt spent per customer
+        data_tests:
+          - not_null
+      
+          

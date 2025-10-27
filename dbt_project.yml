@@ -19,3 +19,8 @@ clean-targets:
 models:
   dbt_training:
     +materialized: view
+    marts:
+      +materialized: table
+      marketing:
+        +schema: marketing # Marketing marts are built in marketing schema
+    
