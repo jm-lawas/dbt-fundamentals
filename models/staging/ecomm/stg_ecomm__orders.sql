@@ -1,3 +1,7 @@
+{# {{ source('ecomm', 'customers') }} #}
+
+-- {{ source('ecomm', 'customers') }}
+
 with source as (
   select
     *
