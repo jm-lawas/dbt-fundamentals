@@ -12,7 +12,11 @@ sources:
             description: '{{ doc("customer_id") }}'
       - name: orders
         identifier: orders_us
-      
+      - name: customer_survey_responses
+        columns:
+          - name: survey_date 
+          - name: satisfaction_score 
+
   - name: sheets
     database: raw
     tables:
