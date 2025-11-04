@@ -6,7 +6,7 @@ models:
     columns:
       - name: customer_id
         description: '{{ doc("customer_id") }}'
-        tests:
+        data_tests:
         - unique
         - not_null
       - name: first_name
@@ -22,6 +22,6 @@ models:
   - name: orders
     columns:
       - name: order_id
-        tests:
+        data_tests:
         - unique
         - not_null
