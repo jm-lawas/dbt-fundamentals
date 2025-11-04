@@ -16,3 +16,5 @@ sources:
     database: raw
     tables:
       - name: customer_survey_responses
+        description: Survey data
+        

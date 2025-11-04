@@ -18,3 +18,5 @@ with source as (
 
 select *
 from renamed
+
+-- {{ source('ecomm', 'customers') }}
