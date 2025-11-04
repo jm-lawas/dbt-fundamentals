@@ -7,9 +7,8 @@ sources:
       - name: deliveries
       - name: customers
         description: Customer data from our ecommerce application
-        columns:
-          - name: id
-            description: '{{ doc("customer_id") }}'
+      - name: orders
+        identifier: orders_us
       
   - name: sheets
     database: raw
