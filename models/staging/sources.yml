@@ -1,17 +1,37 @@
 version: 2
 
 sources:
+
   - name: ecomm
+
     database: raw
+
+    schema: ecomm
+
     tables:
+
       - name: deliveries
+
       - name: customers
+
         description: Customer data from our ecommerce application
+
         columns:
+
           - name: id
+
             description: '{{ doc("customer_id") }}'
+
+      - name: orders
+
+        identifier: orders_us  # Use identifier if table's database identifier differs from the source table name
+
       
+
   - name: sheets
+
     database: raw
+
     tables:
+
       - name: customer_survey_responses
