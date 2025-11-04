@@ -8,3 +8,8 @@ sources:
       - name: customers
       - name: orders
         identifier: orders_us
+
+  - name: sheets
+    database: raw
+    tables:
+      - name: customer_survey_responses

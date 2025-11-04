@@ -1,10 +1,20 @@
 version: 2
 
 models:
+  - name: orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
   - name: customers
     description: Each record represents a customer.
     columns:
       - name: customer_id
+        tests:
+          - unique
+          - not_null
         description: '{{ doc("customer_id") }}'
       - name: first_name
         description: A customer's first name.
