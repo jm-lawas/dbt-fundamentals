@@ -1,3 +1,5 @@
+-- stg_ecomm__orders.sql
+
 with 
 
 source as (
@@ -22,3 +24,4 @@ renamed as (
 )
 
 select * from renamed
+
