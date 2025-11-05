@@ -4,7 +4,7 @@ with orders_total as (
 )
 
 select 
-sum(count_orders_last_90_days) as 90dayorders,max(t.totalorders)
+sum(count_orders_last_90_days) as d90dayorders,max(t.totalorders)
 from
 {{ ref('customers') }}
 left join orders_total t
