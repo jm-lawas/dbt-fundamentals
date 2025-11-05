@@ -25,3 +25,4 @@ models:
         data_tests:
           - unique
           - not_null
+          # models/marts/marketing/properties.yml

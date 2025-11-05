@@ -1,0 +1,13 @@
+models:
+  - name: int_marketing__customer_order_stats
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: orders_ordered
+      - name: orders_pending
+      - name: orders_cancelled
+      - name: orders_delivered
+      - name: orders_total
+      - name: avg_order_amount
