@@ -6,6 +6,9 @@ models:
     columns:
       - name: customer_id
         description: '{{ doc("customer_id") }}'
+        data_tests:
+          - unique
+          - not_null
       - name: first_name
         description: A customer's first name.
       - name: last_name
@@ -17,6 +20,18 @@ models:
       - name: most_recent_order_at
         description: The timestamp of a customer's most recent order.
 
+      - name: email
+        description: The email address of the customer.
+      - name: address
+        description: The physical address of the customer.
+      - name: phone_number
+        description: The contact phone number of the customer.
+      - name: created_at
+        description: The timestamp when the customer record was created.
+      - name: average_delivery_time_from_collection
+        description: The average time in minutes from order collection to delivery for the customer.
+      - name: average_delivery_time_from_order
+        description: The average time in minutes from order placement to delivery for the customer.
   - name: orders
     description: This model integrates order and delivery data to provide insights into
       order processing and delivery efficiency. It calculates delivery times from order
@@ -25,6 +40,9 @@ models:
     columns:
     - name: order_id
       description: A unique identifier for each order.
+      data_tests:
+        - unique
+        - not_null
     - name: customer_id
       description: The identifier for the customer who placed the order.
     - name: ordered_at
