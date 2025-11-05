@@ -1,0 +1,36 @@
+# models/marts/marketing/properties.yml
+
+models:
+  - name: active_customers
+    description: |
+      Final marketing mart model that contains customer metrics for orders and amounts.
+      This dataset identifies 'active' customers: those who have placed orders in the ecommerce application.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_marketing__customer_order_stats
+    description: |
+      Final marketing mart model that contains customer metrics for orders and amounts.
+      This dataset identifies 'active' customers: those who have placed orders in the ecommerce application.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+      - name: orders_total
+        description: The total number of orders placed by the customer.
+      - name: orders_ordered
+        description: The number of orders with a status of 'ordered'.
+      - name: orders_pending
+        description: The number of orders with a status of 'pending'.
+      - name: orders_cancelled
+        description: The number of orders with a status of 'cancelled'.
+      - name: orders_delivered
+        description: The number of orders with a status of 'delivered'.
+      - name: avg_order_amount
+        description: The average amount spent per order by the customer, rounded to two decimal places.
