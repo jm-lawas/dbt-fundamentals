@@ -19,3 +19,12 @@ clean-targets:
 models:
   dbt_training:
     +materialized: view
+
+    intermediate:
+      +materialized: ephemeral
+
+    marts:
+      +materialized: table
+
+      marketing:
+        +schema: marketing

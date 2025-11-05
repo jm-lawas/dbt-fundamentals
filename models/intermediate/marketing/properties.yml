@@ -1,0 +1,39 @@
+models:
+- name: int_marketing__customer_order_stats
+  description: This model provides a summary of customer order statistics, including
+    the total number of orders, average order amount, and counts of orders by status
+    (ordered, pending, cancelled, delivered). It is used to analyze customer purchasing
+    behavior and order trends.
+  columns:
+  - name: customer_id
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: orders_ordered
+    description: The total number of orders with a status of 'ordered' for each customer.
+    data_tests:
+      - not_null
+  - name: orders_pending
+    description: The total number of orders with a status of 'pending' for each customer.
+    data_tests:
+      - not_null
+  - name: orders_cancelled
+    description: The total number of orders with a status of 'cancelled' for each
+      customer.
+    data_tests:
+      - not_null
+  - name: orders_delivered
+    description: The total number of orders with a status of 'delivered' for each
+      customer.
+    data_tests:
+      - not_null
+  - name: orders_total
+    description: The total number of orders placed by each customer.
+    data_tests:
+      - not_null
+  - name: avg_order_amount
+    description: The average amount spent per order by each customer, rounded to two
+      decimal places.
+    data_tests:
+      - not_null

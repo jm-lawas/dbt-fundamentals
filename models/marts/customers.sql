@@ -1,8 +1,9 @@
-with orders as (
+with 
+customer_survey_responses as (
     select
         *
-    from {{ ref('orders') }}
-), 
+    from {{ ref('stg_sheets__customer_survey_responses') }}
+),
 
 customers as (
     select
@@ -10,11 +11,11 @@ customers as (
     from {{ ref('stg_ecomm__customers') }}
 ),
 
-customer_survey_responses as (
+orders as (
     select
         *
-    from {{ ref('stg_sheets__customer_survey_responses') }}
-),
+    from {{ ref('orders') }}
+), 
 
 customer_metrics as (
     select
