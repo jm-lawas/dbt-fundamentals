@@ -1,22 +1,33 @@
-select
-    customer_id,
-    first_name,
-    last_name,
-    
-    -- Customer order stats calculations
-    (select count(*) from {{ ref('orders') }} o where o.customer_id = c.customer_id and o.order_status = 'ordered') as orders_ordered,
-    (select count(*) from {{ ref('orders') }} o where o.customer_id = c.customer_id and o.order_status = 'pending') as orders_pending,
-    (select count(*) from {{ ref('orders') }} o where o.customer_id = c.customer_id and o.order_status = 'cancelled') as orders_cancelled,
-    (select count(*) from {{ ref('orders') }} o where o.customer_id = c.customer_id and o.order_status = 'delivered') as orders_delivered,
-    (
-        select count(*)
-        from {{ ref('orders') }} o where o.customer_id = c.customer_id
-    ) as orders_total,
-    (select round(avg(total_amount),2) from {{ ref('orders') }} o where o.customer_id = c.customer_id) as avg_order_amount
-    
-from {{ ref('customers') }} as c
-where customer_id in (
+-- models/marts/marketing/active_customers.sql
+with customers as (
     select
-        distinct customer_id
-    from orders
+        *
+    from {{ ref('customers') }}
+),
+
+customer_order_stats as (
+    select
+        customer_id,
+        sum(case when order_status = 'ordered' then 1 else 0 end) as orders_ordered,
+        sum(case when order_status = 'pending' then 1 else 0 end) as orders_pending,
+        sum(case when order_status = 'cancelled' then 1 else 0 end) as orders_cancelled,
+        sum(case when order_status = 'delivered' then 1 else 0 end) as orders_delivered,
+        count(*) as orders_total,
+        round(avg(total_amount), 2) as avg_order_amount
+    from {{ ref('orders') }}
+    group by 1
+),
+
+joined as (
+    select
+        customer_id,
+        customers.first_name,
+        customers.last_name,
+        customer_order_stats.* exclude (customer_id)
+    from customers
+    inner join customer_order_stats using (customer_id)
 )
+
+select
+    *
+from joined

@@ -14,4 +14,4 @@ sum_order_90_days as (
 
 select
     *
-    from orders cross join sum_order_90_days where order_count < days_sum_90
+    from orders cross join sum_order_90_days where order_count > days_sum_90
