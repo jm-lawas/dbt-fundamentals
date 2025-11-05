@@ -3,6 +3,7 @@ version: 2
 sources:
   - name: ecomm
     database: raw
+    schema: ecomm  # nicht unbedingt notwendig, hat bei uns auch so funktioniert
     tables:
       - name: deliveries
       - name: customers
@@ -10,6 +11,10 @@ sources:
         columns:
           - name: id
             description: '{{ doc("customer_id") }}'
+      - name: orders
+        identifier: orders_us 
+
+
       
   - name: sheets
     database: raw
