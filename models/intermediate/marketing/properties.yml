@@ -1,0 +1,21 @@
+models:
+  - name: int_marketing__customer_order_stats
+    description: Stats of orders by customer
+    columns:
+      - name: customer_id
+        description: primary key
+        data_tests:
+          - not_null
+          - unique
+      - name: orders_ordered
+        description: total number of orders ordered by customer
+      - name: orders_pending
+        description: total number of orders pending by customer
+      - name: orders_cancelled
+        description: total number of orders cancelled by customer
+      - name: orders_delivered
+        description: total number of orders delivered by customer
+      - name: orders_total
+        description: total number of orders by customer
+      - name: avg_order_amount
+        description: average amount spent by customer per order

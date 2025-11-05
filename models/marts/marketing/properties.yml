@@ -1,0 +1,41 @@
+models:
+  - name: active_customers
+    description: Final Mart Model with active customers metrics 
+    columns:
+      - name: customer_id
+        description: primary key
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: First name of the customer 
+        data_tests:
+          - not_null
+      - name: last_name
+        description: Last name of the customer.
+        data_tests:
+          - not_null
+      - name: orders_ordered
+        description: total number of orders ordered by customer
+        data_tests:
+          - not_null
+      - name: orders_pending
+        description: total number of orders pending by customer
+        data_tests:
+          - not_null
+      - name: orders_cancelled
+        description: total number of orders cancelled by customer
+        data_tests:
+          - not_null
+      - name: orders_delivered
+        description: total number of orders delivered by customer
+        data_tests:
+          - not_null
+      - name: orders_total
+        description: total number of orders by customer
+        data_tests:
+          - not_null
+      - name: avg_order_amount
+        description: Average amount spent by customer per order
+        data_tests:
+          - not_null
