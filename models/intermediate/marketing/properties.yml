@@ -1,3 +1,5 @@
+# models/intermediate/marketing/properties.sql
+
 models:
   - name: int_marketing__customer_order_stats
     description: |
