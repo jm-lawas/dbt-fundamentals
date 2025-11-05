@@ -19,3 +19,6 @@ clean-targets:
 models:
   dbt_training:
     +materialized: view
+    marts:
+      marketing:
+        +schema: marketing

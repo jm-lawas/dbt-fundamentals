@@ -6,6 +6,9 @@ models:
     columns:
       - name: customer_id
         description: '{{ doc("customer_id") }}'
+        data_tests:
+          - unique
+          - not_null
       - name: first_name
         description: A customer's first name.
       - name: last_name
@@ -16,3 +19,27 @@ models:
         description: The timestamp of a customer's first order.
       - name: most_recent_order_at
         description: The timestamp of a customer's most recent order.
+  - name: orders
+    description: All orders.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+  - name: active_customers
+    description: This model identifies active customers by joining customer details
+      with their order statistics. It provides a comprehensive view of customers who
+      have made purchases, including their personal information and order-related metrics.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: The first name of the customer.
+      - name: last_name
+        description: The last name of the customer.
+      - name: order_stats
+        description: A collection of order-related metrics for each customer, excluding
+          the customer_id.
