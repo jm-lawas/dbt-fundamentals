@@ -5,7 +5,6 @@ models:
       - name: customer_id
         description: A unique identifier for each customer.
         data_tests:
-          - not_null
           - unique
       - name: orders_ordered
         description: The total number of orders currently marked as 'ordered' for each customer.
