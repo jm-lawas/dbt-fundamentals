@@ -31,7 +31,8 @@ with
             customer_id,
             ordered_at,
             order_status,
-            total_amount and store_id,
+            total_amount ,
+            store_id,
              datediff(
                 'minute', orders.ordered_at, deliveries_filtered.delivered_at
             ) as delivery_time_from_order,

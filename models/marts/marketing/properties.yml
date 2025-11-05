@@ -1,0 +1,17 @@
+models:
+  - name: active_customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+      - name: last_name
+      - name: orders_ordered
+      - name: orders_pending
+      - name: orders_cancelled
+      - name: orders_delivered
+      - name: orders_total
+      - name: avg_order_amount
+
+    
