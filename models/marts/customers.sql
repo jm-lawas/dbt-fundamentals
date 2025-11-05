@@ -5,6 +5,8 @@
 ), 
 */
 
+{% set daysRange=[30,90,360] %}
+
 with orders as (
     select
         *
@@ -31,7 +33,7 @@ customer_metrics as (
         max(ordered_at) as most_recent_order_at,
         avg(delivery_time_from_collection) as average_delivery_time_from_collection,
         avg(delivery_time_from_order) as average_delivery_time_from_order,
-        {% for days in [30,90,360] %}
+        {% for days in daysRange %}
         count_if(ordered_at > current_date() - {{ days }}) as count_orders_last_{{ days }}_days
         {% if not loop.last %}
         ,
