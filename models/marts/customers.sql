@@ -26,12 +26,12 @@ customer_metrics as (
         max(ordered_at) as most_recent_order_at,
         avg(delivery_time_from_collection) as average_delivery_time_from_collection,
         avg(delivery_time_from_order) as average_delivery_time_from_order,
-        {% for duration in [30, 60, 90] %}
-            count_if(ordered_at > current_date() - {{duration}}) as count_orders_last_{{duration}}_days
-            {% if not loop.last %}
+        {% for duration in [30, 60, 90] -%}
+        count_if(ordered_at > current_date() - {{duration}}) as count_orders_last_{{duration}}_days{{- ',' if not loop.last }}
+            {# {% if not loop.last %}
                 ,
-            {% endif %}
-        {% endfor %}
+            {% endif %} #}
+        {%- endfor %}
     from orders
     group by 1
 
