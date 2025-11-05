@@ -7,7 +7,7 @@
 
 with orders as (
     select *
-    from {{ ref('orders') }}
+    from {{ ref('stg_ecomm__orders') }}
 ),
 
 customer_order_stats as ( 
@@ -20,7 +20,7 @@ customer_order_stats as (
         {% endfor %}
         count(*) as orders_total,
         round(avg(total_amount),2) as avg_order_amount
-    from {{ ref('orders') }}
+    from {{ ref('stg_ecomm__orders') }}
     group by 1
 ),
 
@@ -34,7 +34,7 @@ joined as (
     {% endfor %}
     customer_order_stats.orders_total,
     customer_order_stats.avg_order_amount
-    from {{ ref('customers') }} as customer
+    from {{ ref('stg_ecomm__customers') }} as customer
     left join customer_order_stats using (customer_id)
 )
 
